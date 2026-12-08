@@ -33,7 +33,17 @@ class ServerModel with ChangeNotifier {
   bool _fileOk = false;
   bool _clipboardOk = false;
   bool _showElevation = false;
-  bool hideCm = false;
+  bool get hideCm {
+    if (!option2bool(
+        'allow-hide-cm', bind.mainGetOptionSync(key: 'allow-hide-cm'))) {
+      return false;
+    }
+    final approveMode = bind.mainGetOptionSync(key: kOptionApproveMode);
+    final verificationMethod =
+        bind.mainGetOptionSync(key: kOptionVerificationMethod);
+    return approveMode == 'password' &&
+        verificationMethod == kUsePermanentPassword;
+  }
   int _connectStatus = 0; // Rendezvous Server status
   String _verificationMethod = "";
   String _temporaryPasswordLength = "";
